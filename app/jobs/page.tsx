@@ -1,10 +1,10 @@
 "use client";
-import { FormEvent } from "@/app/types/type";
-import { signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
+import JobDetail from "@/app/components/jobdetail";
 
 export default function Jobs() {
   const [jobs, setJobs] = useState([]);
+  const [selectedJob, setSelectedJob] = useState([]);
   useEffect(() => {
     fetch("/api/jobs")
       .then((res) => res.json())
@@ -12,20 +12,27 @@ export default function Jobs() {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen flex flex-col items-center ">
-      <div className=" bg-green-300 ">
-        <div className="mt-6">test</div>
-        <div className=" w-80 ">
+    <div className="container mx-auto px-4 h-full flex">
+      <div className="min-h-screen flex flex-col items-center  w-1/4 ">
+        <div className="">
           {jobs.map((job: any) => (
-            <div key={job.id} className="border ">
-              <div> {job.description} </div>
-              <div> {job.jobTitle} </div>
-              <div> {job.companyName} </div>
-              <div> {job.location} </div>
-            </div>
+            <button onClick={() => setSelectedJob(job)}>
+              <div key={job.id} className="border p-4 rounded my-4 ">
+                <div className="text-lg"> {job.jobTitle} </div>
+                <div className="text-base text-[#2d2d2d]">
+                  {job.companyName}
+                </div>
+                <div className="text-base text-[#2d2d2d]"> {job.location} </div>
+                <div className="text-sm text-[#6f6f6f]  ">
+                  {job.description}
+                </div>
+              </div>
+            </button>
           ))}
         </div>
       </div>
+
+      <JobDetail selectedJob={selectedJob} />
     </div>
   );
 }
