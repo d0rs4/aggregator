@@ -19,3 +19,12 @@ model users{
   createDate DateTime @default(now())
   updateDate DateTime @updatedAt
 }
+
+
+model jobs{
+  id            String      @id @default(cuid())
+  jobTitle      String
+  companyName   String
+  location      String
+  description   String
+}
