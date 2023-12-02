@@ -7,10 +7,10 @@ const Logo = () => {
     <>
       <Link href="/">
         <Image
-          src="/images/logo.png"
+          src="/images/logo-aggregator.jpeg"
           alt="Logo"
-          width="100"
-          height="25"
+          width="150"
+          height="50"
           className="relative"
         />
       </Link>
