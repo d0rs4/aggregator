@@ -23,7 +23,7 @@ export default function Jobs() {
                   {job.companyName}
                 </div>
                 <div className="text-base text-[#2d2d2d]"> {job.location} </div>
-                <div className="text-sm text-[#6f6f6f]  ">
+                <div className="text-sm text-[#6f6f6f] line-clamp-3 ">
                   {job.description}
                 </div>
               </div>

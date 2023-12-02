@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 
+// @ts-ignore
 const JobDetail = ({ selectedJob }) => {
   return (
     <div className="w-3/4">
