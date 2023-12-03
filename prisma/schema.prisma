@@ -27,4 +27,5 @@ model jobs{
   companyName   String
   location      String
   description   String
+  link          String
 }

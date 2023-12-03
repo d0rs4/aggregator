@@ -10,9 +10,6 @@ const config: Config = {
     extend: {
       lineClamp: {
         3: "3",
-        8: "8",
-        9: "9",
-        10: "10",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

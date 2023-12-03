@@ -12,12 +12,15 @@ export default function Jobs() {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 h-full flex">
-      <div className="min-h-screen flex flex-col items-center  w-1/4 ">
+    <div className="container mx-auto px-4 h-full flex pb-4">
+      <div className="min-h-screen flex flex-col items-center  w-6/12 ">
         <div className="">
           {jobs.map((job: any) => (
-            <button onClick={() => setSelectedJob(job)}>
-              <div key={job.id} className="border p-4 rounded my-4 ">
+            <div key={job.id} className="border p-4 rounded my-4 ">
+              <button
+                onClick={() => setSelectedJob(job)}
+                className=" text-right "
+              >
                 <div className="text-lg"> {job.jobTitle} </div>
                 <div className="text-base text-[#2d2d2d]">
                   {job.companyName}
@@ -26,8 +29,8 @@ export default function Jobs() {
                 <div className="text-sm text-[#6f6f6f] line-clamp-3 ">
                   {job.description}
                 </div>
-              </div>
-            </button>
+              </button>
+            </div>
           ))}
         </div>
       </div>

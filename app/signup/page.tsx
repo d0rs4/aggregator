@@ -48,14 +48,14 @@ export default function SignupPage() {
         <div className="bg-grey-lighter min-h-screen flex flex-col">
           <div className="container max-w-sm mx-auto flex-1 flex flex-col items-center justify-center px-2">
             <div className="bg-white px-6 py-8 rounded shadow-md text-black w-full">
-              <h1 className="mb-8 text-2xl text-center">Sign up</h1>
+              <h1 className="mb-8 text-2xl text-center"> ثبت نام </h1>
               <input
                 type="text"
                 className="block border border-grey-light w-full p-3 rounded mb-4"
                 name="firstname"
                 value={userInfo.firstname}
                 onChange={handleChange}
-                placeholder="First Name"
+                placeholder="نام"
               />
               <input
                 type="text"
@@ -63,7 +63,7 @@ export default function SignupPage() {
                 name="lastname"
                 value={userInfo.lastname}
                 onChange={handleChange}
-                placeholder="Last Name"
+                placeholder="نام‌ خانوادگی"
               />
 
               <input
@@ -72,7 +72,7 @@ export default function SignupPage() {
                 name="email"
                 value={userInfo.email}
                 onChange={handleChange}
-                placeholder="Email"
+                placeholder="آدرس ایمیل"
               />
 
               <input
@@ -81,24 +81,24 @@ export default function SignupPage() {
                 name="password"
                 value={userInfo.password}
                 onChange={handleChange}
-                placeholder="Password"
+                placeholder="رمز عبور"
               />
 
               <button
                 type="submit"
-                className="w-full text-center py-3 rounded bg-green text-white hover:bg-green-dark focus:outline-none my-1 bg-[#601818] "
+                className="w-full text-center py-3 rounded bg-green text-white hover:bg-green-dark focus:outline-none my-1 bg-green-500 "
               >
-                Create Account
+                ثبت نام
               </button>
             </div>
 
             <div className="text-grey-dark mt-6">
-              Already have an account? &nbsp;
+              حساب کاربری دارید؟ &nbsp;
               <a
                 className="no-underline border-b border-blue text-blue"
                 href="../api/auth/signin/credentials/"
               >
-                Log in
+                ورود
               </a>
             </div>
           </div>

@@ -18,10 +18,10 @@ export const options: NextAuthOptions = {
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        firstname: {
-          label: "Firstname",
+        email: {
+          label: "Email",
           type: "text",
-          placeholder: "your firstname",
+          placeholder: "your email",
         },
         password: {
           label: "Password",
@@ -38,7 +38,7 @@ export const options: NextAuthOptions = {
 
           const user = await prisma.users.findFirst({
             where: {
-              firstname: credentials.firstname,
+              email: credentials.email,
             },
           });
 
