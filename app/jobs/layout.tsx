@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import AuthProvider from "../context/AuthProvider";
 import React from "react";
 import Navigation from "../components/navigation/navbar";
-import Jobsha from "@/app/components/jobsha";
+import JobsList from "@/app/components/jobslist";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -18,10 +18,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div suppressHydrationWarning={true}>
+    <div
+      suppressHydrationWarning={true}
+      className="flex container mx-auto px-4 h-full"
+    >
+      <JobsList />
       <AuthProvider>{children}</AuthProvider>
-      dorsa
-      <Jobsha />
     </div>
   );
 }
