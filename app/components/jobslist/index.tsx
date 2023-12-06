@@ -15,7 +15,7 @@ const JobsList = () => {
     <div className="min-h-screen flex flex-col items-center  w-6/12 ">
       <div className="">
         {jobs.map((job: any) => (
-          <div key={job.id} className="border p-4 rounded my-4 ">
+          <div key={job.id} className="border p-4 rounded m-4 ">
             <a href={`/jobs/${job.id}`} className=" text-right ">
               <div className="text-lg"> {job.jobTitle} </div>
               <div className="text-base text-[#2d2d2d]">{job.companyName}</div>

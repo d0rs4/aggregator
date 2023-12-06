@@ -18,10 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      suppressHydrationWarning={true}
-      className="flex container mx-auto px-4 h-full"
-    >
+    <div suppressHydrationWarning={true} className="flex h-full w-8/12 m-auto ">
       <JobsList />
       <AuthProvider>{children}</AuthProvider>
     </div>

@@ -14,8 +14,8 @@ export default function Job() {
   }, []);
   return (
     <div className="  bg-blue-500  left-0  w-6/12">
-      <div className="fixed">
-        <div className="h-max border rounded p-4 my-4 ml-4 w-6/12">
+      <div className="fixed w-4/12">
+        <div className="h-max border rounded  p-4 m-4">
           <div className="text-lg"> {selectedJob.jobTitle} </div>
           <div className="text-base text-[#2d2d2d]">
             {selectedJob.companyName}
