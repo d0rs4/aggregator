@@ -16,12 +16,52 @@
   }
 }
 
+@font-face {
+  font-family: "IranSansWeb";
+  src: url("../public/fonts/IRANSans-Light-web.ttf"),
+  url("../public/fonts/IRANSans-Light-web.eot"),
+  url("../public/fonts/IRANSans-Light-web.woff"),
+  url("../public/fonts/IRANSans-Light-web.woff2");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "IranSansWeb";
+  src: url("../public/fonts/IRANSans-web.ttf"),
+  url("../public/fonts/IRANSans-web.eot"),
+  url("../public/fonts/IRANSans-web.woff"),
+  url("../public/fonts/IRANSans-web.woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "IranSansWeb";
+  src: url("../public/fonts/IRANSans-Medium-web.ttf"),
+  url("../public/fonts/IRANSans-Medium-web.eot"),
+  url("../public/fonts/IRANSans-Medium-web.woff"),
+  url("../public/fonts/IRANSans-Medium-web.woff2");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "IranSansWeb";
+  src: url("../public/fonts/IRANSans-Bold-web.ttf"),
+  url("../public/fonts/IRANSans-Bold-web.eot"),
+  url("../public/fonts/IRANSans-Bold-web.woff"),
+  url("../public/fonts/IRANSans-Bold-web.woff2");
+  font-weight: 700;
+}
+
+
+
+
+
 /*body {*/
-/*  color: rgb(var(--foreground-rgb));*/
-/*  background: linear-gradient(*/
-/*      to bottom,*/
-/*      transparent,*/
-/*      rgb(var(--background-end-rgb))*/
-/*    )*/
-/*    rgb(var(--background-start-rgb));*/
+/*  !*color: rgb(var(--foreground-rgb));*!*/
+/*  !*background: linear-gradient(*!*/
+/*  !*    to bottom,*!*/
+/*  !*    transparent,*!*/
+/*  !*    rgb(var(--background-end-rgb))*!*/
+/*  !*  )*!*/
+/*  !*  rgb(var(--background-start-rgb));*!*/
 /*}*/
