@@ -23,7 +23,11 @@ const JobsList = () => {
               job.id === params.id ? "border-blue-500" : "border"
             }`}
           >
-            <Link href={`/jobs/${job.id}`} className=" text-right ">
+            <Link
+              href={`/jobs/${job.id}`}
+              scroll={false}
+              className=" text-right "
+            >
               <div className="text-lg font-medium text-neutral-700 mb-4">
                 {" "}
                 {job.jobTitle}{" "}
