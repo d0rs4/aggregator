@@ -31,13 +31,13 @@ export default function Job() {
   }
 
   return (
-    <div className="left-0 w-6/12">
+    <div className="left-0 w-6/12  max-[768px]:hidden">
       <div className="fixed w-4/12">
         <div className="h-max border rounded p-4 m-4">
-          <div className="text-2xl font-semibold text-neutral-800 mb-4">
+          <div className="text-2xl font-medium text-neutral-700 mb-4">
             {selectedJob.jobTitle}
           </div>
-          <div className="text-sm text-neutral-700">
+          <div className="text-sm text-neutral-700 mb-2">
             {selectedJob.companyName}
           </div>
           <div className="text-sm text-neutral-700">{selectedJob.location}</div>
@@ -46,7 +46,7 @@ export default function Job() {
               ارسال رزومه
             </a>
           </div>
-          <div className="text-sm text-neutral-500">
+          <div className="text-sm text-neutral-500 leading-6 ">
             {selectedJob.description}
           </div>
         </div>

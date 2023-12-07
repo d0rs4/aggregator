@@ -15,20 +15,20 @@ const Navbar = () => {
             <ul className="hidden md:flex gap-x-6 text-[#2d2d2d]">
               <li>
                 <Link href="/profile">
-                  <p>profile</p>
+                  <p>حساب کاربری</p>
                 </Link>
               </li>
               <li>
                 <Link href="/jobs">
-                  <p>jobs</p>
+                  <p>فرصت‌های شغلی</p>
                 </Link>
               </li>
               {user ? (
-                <button onClick={() => signOut()}>Sign out</button>
+                <button onClick={() => signOut()}>خروج</button>
               ) : (
                 <li>
                   <Link href="/signup">
-                    <p>signup</p>
+                    <p>ثبت‌‌نام</p>
                   </Link>
                 </li>
               )}
