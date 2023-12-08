@@ -12,7 +12,7 @@ const JobsList = () => {
       .then((res) => res.json())
       .then((data) => setJobs(data.jobs));
   }, []);
-  // jobs[0].id;
+
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
       <div className="">
