@@ -3,8 +3,8 @@ import { Inter } from "next/font/google";
 
 import AuthProvider from "../context/AuthProvider";
 import React from "react";
-import Navigation from "../components/navigation/navbar";
 import JobsList from "@/app/components/jobslist";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -18,9 +18,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div suppressHydrationWarning={true} className="flex h-full w-8/12 m-auto ">
-      <JobsList />
-      <AuthProvider>{children}</AuthProvider>
+    <div suppressHydrationWarning={true}>
+      <div className="flex h-full w-8/12 m-auto ">
+        <JobsList />
+        <AuthProvider>{children}</AuthProvider>
+      </div>
     </div>
   );
 }

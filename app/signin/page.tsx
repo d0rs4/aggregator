@@ -65,7 +65,7 @@ export default function SigningPage() {
 
               <button
                 type="submit"
-                className="w-full text-center py-3 rounded bg-green text-white hover:bg-green-dark focus:outline-none my-1 bg-green-500 "
+                className="w-full text-center py-3 rounded bg-green text-white hover:bg-green-dark focus:outline-none my-1 bg-green-700 "
               >
                 وارد شوید
               </button>

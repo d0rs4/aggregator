@@ -24,6 +24,7 @@ model users{
 model jobs{
   id            String      @id @default(cuid())
   jobTitle      String
+  jobCategory   String
   companyName   String
   location      String
   description   String

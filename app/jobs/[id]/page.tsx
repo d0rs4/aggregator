@@ -41,7 +41,7 @@ export default function Job() {
             {selectedJob.companyName}
           </div>
           <div className="text-sm text-neutral-700">{selectedJob.location}</div>
-          <div className="px-6 my-6 py-2 w-max text-center rounded focus:outline-none bg-blue-500 text-white ">
+          <div className="px-6 my-6 py-2 w-max text-center rounded focus:outline-none bg-blue-700 text-white ">
             <a target="_blank" href={selectedJob.link}>
               ارسال رزومه
             </a>
