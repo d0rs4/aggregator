@@ -12,21 +12,10 @@ const JobsList = () => {
   const [searchInput, setSearchInput] = useState("");
   const [filteredJobs, setFilteredJobs] = useState([]);
 
-  // const jobCategories = [
-  //   "وب،‌ برنامه‌نویسی و نرم‌افزار",
-  //   "Web Design",
-  //   "Marketing",
-  //   "Data Science",
-  //   "Sales",
-  //   "Customer Service",
-  // ];
-
   useEffect(() => {
     fetch("/api/jobcategories")
       .then((res) => res.json())
-      .then((data) =>
-        setJobCategories(data.jobs.map((job: any) => job.jobCategory)),
-      );
+      .then((data) => setJobCategories(data.jobs.map((job: any) => job)));
   }, []);
 
   useEffect(() => {
@@ -37,7 +26,7 @@ const JobsList = () => {
 
   const handleCategoryChange = async (event: any) => {
     setSelectedCategory(event.target.value);
-
+    console.log(event.target);
     const res = await fetch("/api/filteredjobs", {
       method: "POST",
 
@@ -97,9 +86,9 @@ const JobsList = () => {
             value={selectedCategory}
             onChange={handleCategoryChange}
           >
-            {jobCategories.map((category, index) => (
-              <option key={index} value={category} className="">
-                {category}
+            {jobCategories.map((category: any, index) => (
+              <option key={index} value={category.id} className="">
+                {category.jobCategory}
               </option>
             ))}
           </select>

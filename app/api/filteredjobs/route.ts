@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   };
   const jobs = await prisma.jobs.findMany({
     where: {
-      jobCategory: selectedCategory,
+      jobcategoriesId: selectedCategory,
     },
   });
 
