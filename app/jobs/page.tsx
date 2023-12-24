@@ -26,9 +26,9 @@ export default function Jobs() {
               ارسال رزومه
             </a>
           </div>
-          <div className="text-sm text-neutral-500 leading-6 ">
-            {firstJob.description}
-          </div>
+          {/*<div className="text-sm text-neutral-500 leading-6 ">*/}
+          {/*  {firstJob.description}*/}
+          {/*</div>*/}
         </div>
       </div>
     </div>
