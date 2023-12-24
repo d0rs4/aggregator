@@ -10,8 +10,8 @@ datasource db {
   url      = "file:./dev.db"
 }
 
-model users{
-  id         String      @id @default(cuid())
+model users {
+  id         String   @id @default(cuid())
   firstname  String
   lastname   String
   email      String
@@ -20,13 +20,23 @@ model users{
   updateDate DateTime @updatedAt
 }
 
+model jobcategories {
+  id          String   @id @default(cuid())
+  jobCategory String
+  createDate  DateTime @default(now())
+  updateDate  DateTime @updatedAt
+  jobs        jobs[]
+}
 
-model jobs{
-  id            String      @id @default(cuid())
-  jobTitle      String
-  jobCategory   String
-  companyName   String
-  location      String
-  description   String
-  link          String
+model jobs {
+  id              String        @id @default(cuid())
+  jobTitle        String
+  companyName     String
+  location        String
+  description     String
+  link            String
+  createDate      DateTime      @default(now())
+  updateDate      DateTime      @updatedAt
+  jobcategories   jobcategories @relation(fields: [jobcategoriesId], references: [id])
+  jobcategoriesId String
 }
