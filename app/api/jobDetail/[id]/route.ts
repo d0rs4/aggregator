@@ -5,7 +5,7 @@ export async function GET(req: NextRequest) {
   try {
     const urlParts = req.nextUrl.pathname.split("/");
     const jobId = urlParts[urlParts.length - 1];
-    console.log(jobId, "oo");
+
     const job = await prisma.jobs.findUnique({
       where: {
         id: jobId,

@@ -9,7 +9,7 @@ export default function Jobs() {
       .then((res) => res.json())
       .then((data) => setFirstJob(data.jobs[0]));
   }, []);
-  console.log(firstJob);
+
   return (
     <div className="left-0 w-6/12  max-[768px]:hidden">
       <div className="fixed w-4/12">
