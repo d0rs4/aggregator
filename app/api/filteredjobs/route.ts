@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/prisma/context";
-import { hash } from "bcryptjs";
 
 export async function POST(req: NextRequest) {
   const requestData = (await req.json()) as {

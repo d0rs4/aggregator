@@ -16,49 +16,20 @@ const JobsList = () => {
   const [salaries, setSalaries] = useState([]);
 
   useEffect(() => {
-    fetch("/api/provinces")
-      .then((res) => res.json())
-      .then((data) => setProvinces(data.provinces.map((item: any) => item)));
+    fetchData("provinces", setProvinces);
+    fetchData("contractTypes", setContractType);
+    fetchData("locationTypes", setLocationType);
+    fetchData("salaries", setSalaries);
+    fetchData("jobs", setJobs);
+    fetchData("jobcategories", setJobCategories);
   }, []);
 
-  useEffect(() => {
-    fetch("/api/contractTypes")
-      .then((res) => res.json())
-      .then((data) =>
-        setContractType(data.contractTypes.map((item: any) => item)),
-      );
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/locationTypes")
-      .then((res) => res.json())
-      .then((data) =>
-        setLocationType(data.locationTypes.map((job: any) => job)),
-      );
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/jobcategories")
-      .then((res) => res.json())
-      .then((data) => setJobCategories(data.jobs.map((job: any) => job)));
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/salaries")
-      .then((res) => res.json())
-      .then((data) => setSalaries(data.salaries.map((job: any) => job)));
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/jobs")
-      .then((res) => res.json())
-      .then((data) => setJobs(data.jobs));
-  }, []);
-
-  const handleProvinceSelect = async (event: any) => {
+  const handleParameterSelect = async (selectedFilterParameter: string) => {
+    const filterParams: any = {};
+    filterParams[selectedFilterParameter] = event.target.value;
     const res = await fetch("/api/filteredjobs", {
       method: "POST",
-      body: JSON.stringify({ selectedProvince: event.target.value }),
+      body: JSON.stringify(filterParams),
       headers: {
         "Content-Type": "application/json",
       },
@@ -66,51 +37,6 @@ const JobsList = () => {
     if (res.ok) {
       const data = await res.json();
       setJobs(data.jobs);
-    }
-  };
-
-  const handleContractSelect = async (event: any) => {
-    const res = await fetch("/api/filteredjobs", {
-      method: "POST",
-      body: JSON.stringify({ selectedContract: event.target.value }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setJobs(data.jobs);
-    }
-  };
-  const handleLocationSelect = async (event: any) => {
-    const res = await fetch("/api/filteredjobs", {
-      method: "POST",
-      body: JSON.stringify({ selectedLocation: event.target.value }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setJobs(data.jobs);
-    }
-  };
-
-  const handleSalarySelect = async (event: any) => {
-    setSelectedCategory(event.target.value);
-
-    const res = await fetch("/api/filteredjobs", {
-      method: "POST",
-
-      body: JSON.stringify({ selectedSalary: event.target.value }),
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setFilteredJobs(data.jobs);
     }
   };
 
@@ -160,7 +86,7 @@ const JobsList = () => {
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
       <select
         className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={handleProvinceSelect}
+        onChange={() => handleParameterSelect("selectedProvince")}
       >
         {provinces.map((item: any, index) => (
           <option key={item.id} value={item.id}>
@@ -171,7 +97,7 @@ const JobsList = () => {
 
       <select
         className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={handleContractSelect}
+        onChange={() => handleParameterSelect("selectedContract")}
       >
         {contractType.map((item: any, index) => (
           <option key={item.id} value={item.id}>
@@ -182,7 +108,7 @@ const JobsList = () => {
 
       <select
         className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={handleLocationSelect}
+        onChange={() => handleParameterSelect("selectedLocation")}
       >
         {locationType.map((item: any, index) => (
           <option key={item.id} value={item.id}>
@@ -193,7 +119,7 @@ const JobsList = () => {
 
       <select
         className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={handleSalarySelect}
+        onChange={() => handleParameterSelect("selectedSalary")}
       >
         {salaries.map((item: any) => (
           <option key={item.id} value={item.id}>
@@ -267,3 +193,11 @@ const JobsList = () => {
 };
 
 export default JobsList;
+
+const fetchData = (filterParameter: any, setFilteredData: any) => {
+  fetch(`/api/${filterParameter}`)
+    .then((res) => res.json())
+    .then((data) =>
+      setFilteredData(data[filterParameter].map((item: any) => item)),
+    );
+};

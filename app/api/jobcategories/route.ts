@@ -3,9 +3,9 @@ import prisma from "@/prisma/context";
 import { hash } from "bcryptjs";
 export async function GET(req: NextRequest) {
   try {
-    const jobs = await prisma.jobcategories.findMany({});
+    const jobcategories = await prisma.jobcategories.findMany({});
 
-    return NextResponse.json({ success: true, jobs });
+    return NextResponse.json({ success: true, jobcategories });
   } catch (err: any) {
     return new NextResponse(
       JSON.stringify({
