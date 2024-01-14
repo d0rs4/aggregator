@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { SelectOptions } from "@/app/components/SelectOptions";
 
 // @ts-ignore
 const JobsList = () => {
@@ -36,7 +37,6 @@ const JobsList = () => {
     });
     if (res.ok) {
       const data = await res.json();
-      console.log(data.jobs, "@@@@@@@@@@@@@@@@@@@@@");
       setJobs(data.jobs);
     }
   };
@@ -75,60 +75,38 @@ const JobsList = () => {
         );
       }),
     );
-
-    // Update the state with filtered jobs
   };
 
   const handleSearch = () => {
     setJobs(filteredJobs);
   };
 
-  console.log(jobs, "jobs", filteredJobs, "filter");
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
-      <select
-        className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={() => handleParameterSelect("selectedProvince")}
-      >
-        {provinces.map((item: any, index) => (
-          <option key={item.id} value={item.id}>
-            {item.province}
-          </option>
-        ))}
-      </select>
-
-      <select
-        className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={() => handleParameterSelect("selectedContract")}
-      >
-        {contractType.map((item: any, index) => (
-          <option key={item.id} value={item.id}>
-            {item.contract}
-          </option>
-        ))}
-      </select>
-
-      <select
-        className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={() => handleParameterSelect("selectedLocation")}
-      >
-        {locationType.map((item: any, index) => (
-          <option key={item.id} value={item.id}>
-            {item.location}
-          </option>
-        ))}
-      </select>
-
-      <select
-        className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={() => handleParameterSelect("selectedSalary")}
-      >
-        {salaries.map((item: any) => (
-          <option key={item.id} value={item.id}>
-            {item.salary}
-          </option>
-        ))}
-      </select>
+      <SelectOptions
+        handleParameterSelect={handleParameterSelect}
+        selectedFilterParameter="selectedProvince"
+        filterParameter={provinces}
+        parameter="province"
+      />
+      <SelectOptions
+        handleParameterSelect={handleParameterSelect}
+        selectedFilterParameter="selectedContract"
+        filterParameter={contractType}
+        parameter="contract"
+      />
+      <SelectOptions
+        handleParameterSelect={handleParameterSelect}
+        selectedFilterParameter="selectedLocation"
+        filterParameter={locationType}
+        parameter="location"
+      />
+      <SelectOptions
+        handleParameterSelect={handleParameterSelect}
+        selectedFilterParameter="selectedSalary"
+        filterParameter={salaries}
+        parameter="salary"
+      />
 
       <div className="flex items-center">
         <input
