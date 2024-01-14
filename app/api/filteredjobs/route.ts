@@ -16,11 +16,11 @@ export async function POST(req: NextRequest) {
     whereCondition = { provincesId: requestData.selectedProvince };
   } else if (requestData.selectedCategory) {
     whereCondition = { jobcategoriesId: requestData.selectedCategory };
-  } else if (requestData.selectedCategory) {
+  } else if (requestData.selectedContract) {
     whereCondition = { contractTypesId: requestData.selectedContract };
-  } else if (requestData.selectedCategory) {
+  } else if (requestData.selectedLocation) {
     whereCondition = { locationTypesId: requestData.selectedLocation };
-  } else if (requestData.selectedCategory) {
+  } else if (requestData.selectedSalary) {
     whereCondition = { salariesId: requestData.selectedSalary };
   }
 

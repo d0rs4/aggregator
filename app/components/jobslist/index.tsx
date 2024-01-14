@@ -36,6 +36,7 @@ const JobsList = () => {
     });
     if (res.ok) {
       const data = await res.json();
+      console.log(data.jobs, "@@@@@@@@@@@@@@@@@@@@@");
       setJobs(data.jobs);
     }
   };
@@ -82,6 +83,7 @@ const JobsList = () => {
     setJobs(filteredJobs);
   };
 
+  console.log(jobs, "jobs", filteredJobs, "filter");
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
       <select
