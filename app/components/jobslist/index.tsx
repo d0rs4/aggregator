@@ -37,27 +37,14 @@ const JobsList = () => {
     });
     if (res.ok) {
       const data = await res.json();
-      setJobs(data.jobs);
+      if (selectedFilterParameter == "selectedCategory") {
+        setFilteredJobs(data.jobs);
+      } else {
+        setJobs(data.jobs);
+      }
     }
   };
 
-  const handleCategoryChange = async (event: any) => {
-    setSelectedCategory(event.target.value);
-
-    const res = await fetch("/api/filteredjobs", {
-      method: "POST",
-
-      body: JSON.stringify({ selectedCategory: event.target.value }),
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setFilteredJobs(data.jobs);
-    }
-  };
   const handleSearchChange = (event: any) => {
     const searchValue = event.target.value.toLowerCase();
 
@@ -116,19 +103,12 @@ const JobsList = () => {
           onChange={handleSearchChange}
         />
         <div className="my-4 w-max items-center ">
-          <select
-            id="jobCategory"
-            name="jobCategory"
-            className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-            value={selectedCategory}
-            onChange={handleCategoryChange}
-          >
-            {jobCategories.map((category: any, index) => (
-              <option key={index} value={category.id} className="">
-                {category.jobCategory}
-              </option>
-            ))}
-          </select>
+          <SelectOptions
+            handleParameterSelect={handleParameterSelect}
+            selectedFilterParameter="selectedCategory"
+            filterParameter={jobCategories}
+            parameter="jobCategory"
+          />
         </div>
 
         <button
