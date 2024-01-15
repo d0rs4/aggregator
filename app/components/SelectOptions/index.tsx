@@ -1,6 +1,15 @@
 import React from "react";
 
-export const SelectOptions = ({
+interface SelectOptionsProps {
+  handleParameterSelect: (
+    selectedFilterParameter: string,
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ) => void;
+  selectedFilterParameter: string;
+  filterParameter: Array<{ id: string; [key: string]: string }>;
+  parameter: string;
+}
+export const SelectOptions: React.FC<SelectOptionsProps> = ({
   handleParameterSelect,
   selectedFilterParameter,
   filterParameter,
@@ -10,7 +19,9 @@ export const SelectOptions = ({
     <>
       <select
         className="p-2 border border-gray-300 rounded focus:outline-none w-full"
-        onChange={() => handleParameterSelect(selectedFilterParameter)}
+        onChange={(event) =>
+          handleParameterSelect(selectedFilterParameter, event)
+        }
       >
         {filterParameter.map((item: any, index: any) => (
           <option key={item.id} value={item.id}>

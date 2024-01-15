@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SelectOptions } from "@/app/components/SelectOptions";
 
 // @ts-ignore
-const JobsList = () => {
+const JobsList: React.FC = () => {
   const params = useParams();
   const [jobs, setJobs] = useState([]);
   const [filteredJobs, setFilteredJobs] = useState([]);
@@ -13,7 +13,6 @@ const JobsList = () => {
   const [contractType, setContractType] = useState([]);
   const [locationType, setLocationType] = useState([]);
   const [jobCategories, setJobCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("");
   const [salaries, setSalaries] = useState([]);
 
   useEffect(() => {
@@ -25,9 +24,13 @@ const JobsList = () => {
     fetchData("jobcategories", setJobCategories);
   }, []);
 
-  const handleParameterSelect = async (selectedFilterParameter: string) => {
-    const filterParams: any = {};
+  const handleParameterSelect = async (
+    selectedFilterParameter: string,
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const filterParams: { [key: string]: string } = {};
     filterParams[selectedFilterParameter] = event.target.value;
+
     const res = await fetch("/api/filteredjobs", {
       method: "POST",
       body: JSON.stringify(filterParams),
@@ -45,12 +48,11 @@ const JobsList = () => {
     }
   };
 
-  const handleSearchChange = (event: any) => {
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const searchValue = event.target.value.toLowerCase();
 
-    // Filter jobs based on the search input
     setFilteredJobs(
-      jobs.filter((job: any) => {
+      jobs.filter((job: { id: string; [key: string]: string }) => {
         const jobTitle = job.jobTitle.toLowerCase();
         const companyName = job.companyName.toLowerCase();
         const description = job.description.toLowerCase();
@@ -67,7 +69,7 @@ const JobsList = () => {
   const handleSearch = () => {
     setJobs(filteredJobs);
   };
-
+  console.log(jobs);
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
       <SelectOptions
@@ -120,7 +122,7 @@ const JobsList = () => {
       </div>
 
       <div className="">
-        {jobs.map((job: any) => (
+        {jobs.map((job: { id: string; [key: string]: string }) => (
           <div
             key={job.id}
             className={`border p-4 rounded m-4 ${
@@ -154,7 +156,8 @@ const JobsList = () => {
 
 export default JobsList;
 
-const fetchData = (filterParameter: any, setFilteredData: any) => {
+const fetchData = (filterParameter: string, setFilteredData: any) => {
+  // setFilteredData: React.Dispatch<React.SetStateAction<Array<{id:string;[key:string]:string}>>>,
   fetch(`/api/${filterParameter}`)
     .then((res) => res.json())
     .then((data) =>
