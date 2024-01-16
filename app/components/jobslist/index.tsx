@@ -4,16 +4,29 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { SelectOptions } from "@/app/components/SelectOptions";
 
-// @ts-ignore
 const JobsList: React.FC = () => {
   const params = useParams();
-  const [jobs, setJobs] = useState([]);
-  const [filteredJobs, setFilteredJobs] = useState([]);
-  const [provinces, setProvinces] = useState([]);
-  const [contractType, setContractType] = useState([]);
-  const [locationType, setLocationType] = useState([]);
-  const [jobCategories, setJobCategories] = useState([]);
-  const [salaries, setSalaries] = useState([]);
+  const [jobs, setJobs] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [filteredJobs, setFilteredJobs] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [provinces, setProvinces] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [contractType, setContractType] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [locationType, setLocationType] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [jobCategories, setJobCategories] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
+  const [salaries, setSalaries] = useState<
+    Array<{ id: string; [key: string]: string }>
+  >([]);
 
   useEffect(() => {
     fetchData("provinces", setProvinces);
@@ -69,7 +82,7 @@ const JobsList: React.FC = () => {
   const handleSearch = () => {
     setJobs(filteredJobs);
   };
-  console.log(jobs);
+
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
       <SelectOptions
@@ -156,11 +169,19 @@ const JobsList: React.FC = () => {
 
 export default JobsList;
 
-const fetchData = (filterParameter: string, setFilteredData: any) => {
-  // setFilteredData: React.Dispatch<React.SetStateAction<Array<{id:string;[key:string]:string}>>>,
+const fetchData = (
+  filterParameter: string,
+  setFilteredData: React.Dispatch<
+    React.SetStateAction<Array<{ id: string; [key: string]: string }>>
+  >,
+) => {
   fetch(`/api/${filterParameter}`)
     .then((res) => res.json())
     .then((data) =>
-      setFilteredData(data[filterParameter].map((item: any) => item)),
+      setFilteredData(
+        data[filterParameter].map(
+          (item: { id: string; [key: string]: string }) => item,
+        ),
+      ),
     );
 };

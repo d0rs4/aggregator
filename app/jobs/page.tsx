@@ -3,7 +3,10 @@
 import React, { useEffect, useState } from "react";
 
 export default function Jobs() {
-  const [firstJob, setFirstJob] = useState([] as any);
+  const [firstJob, setFirstJob] = useState<{
+    id: string;
+    [key: string]: string;
+  } | null>(null);
   useEffect(() => {
     fetch("/api/jobs")
       .then((res) => res.json())
@@ -15,20 +18,20 @@ export default function Jobs() {
       <div className="fixed w-4/12">
         <div className="h-max border rounded p-4 m-4">
           <div className="text-2xl font-medium text-neutral-700 mb-4">
-            {firstJob.jobTitle}
+            {firstJob?.jobTitle}
           </div>
           <div className="text-sm text-neutral-700 mb-2">
-            {firstJob.companyName}
+            {firstJob?.companyName}
           </div>
-          <div className="text-sm text-neutral-700">{firstJob.location}</div>
+          <div className="text-sm text-neutral-700">{firstJob?.location}</div>
           <div className="px-6 my-6 py-2 w-max text-center rounded focus:outline-none bg-blue-700 text-white ">
-            <a target="_blank" href={firstJob.link}>
+            <a target="_blank" href={firstJob?.link}>
               ارسال رزومه
             </a>
           </div>
-          {/*<div className="text-sm text-neutral-500 leading-6 ">*/}
-          {/*  {firstJob.description}*/}
-          {/*</div>*/}
+          <div className="text-sm text-neutral-500 leading-6 ">
+            {firstJob?.description}
+          </div>
         </div>
       </div>
     </div>

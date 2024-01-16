@@ -23,7 +23,7 @@ export const SelectOptions: React.FC<SelectOptionsProps> = ({
           handleParameterSelect(selectedFilterParameter, event)
         }
       >
-        {filterParameter.map((item: any, index: any) => (
+        {filterParameter.map((item: { id: string; [key: string]: string }) => (
           <option key={item.id} value={item.id}>
             {item[parameter]}
           </option>

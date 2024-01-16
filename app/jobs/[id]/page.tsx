@@ -5,7 +5,10 @@ import { useParams } from "next/navigation";
 
 export default function Job() {
   const params = useParams();
-  const [selectedJob, setSelectedJob] = useState([] as any);
+  const [selectedJob, setSelectedJob] = useState<{
+    id: string;
+    [key: string]: string;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,19 +38,19 @@ export default function Job() {
       <div className="fixed w-4/12">
         <div className="h-max border rounded p-4 m-4">
           <div className="text-2xl font-medium text-neutral-700 mb-4">
-            {selectedJob.jobTitle}
+            {selectedJob?.jobTitle}
           </div>
           <div className="text-sm text-neutral-700 mb-2">
-            {selectedJob.companyName}
+            {selectedJob?.companyName}
           </div>
           {/*<div className="text-sm text-neutral-700">{selectedJob.location}</div>*/}
           <div className="px-6 my-6 py-2 w-max text-center rounded focus:outline-none bg-blue-700 text-white ">
-            <a target="_blank" href={selectedJob.link}>
+            <a target="_blank" href={selectedJob?.link}>
               ارسال رزومه
             </a>
           </div>
           <div className="text-sm text-neutral-500 leading-6 ">
-            {selectedJob.description}
+            {selectedJob?.description}
           </div>
         </div>
       </div>
