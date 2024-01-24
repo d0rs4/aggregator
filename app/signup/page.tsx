@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ChangeEvent, FormEvent } from "@/app/types/type";
+import { InputChangeEvent, FormEvent } from "@/app/types/type";
 import { signIn } from "next-auth/react";
 export default function SignupPage() {
   const [userInfo, setUserInfo] = useState({
@@ -10,13 +10,13 @@ export default function SignupPage() {
     password: "",
   });
   const [error, setError] = useState("");
-  const handleChange = (e: ChangeEvent) => {
-    const { name, value } = e.currentTarget;
+  const handleChange = (event: InputChangeEvent) => {
+    const { name, value } = event.currentTarget;
     setUserInfo({ ...userInfo, [name]: value });
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
 
     try {
       const res = await fetch("/api/register", {

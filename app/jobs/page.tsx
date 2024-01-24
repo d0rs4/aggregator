@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 export default function Jobs() {
+  const [loading, setLoading] = useState<boolean>(true);
   const [firstJob, setFirstJob] = useState<{
     id: string;
     [key: string]: string;
@@ -10,9 +11,14 @@ export default function Jobs() {
   useEffect(() => {
     fetch("/api/jobs")
       .then((res) => res.json())
-      .then((data) => setFirstJob(data.jobs[0]));
+      .then((data) => {
+        setLoading(false);
+        setFirstJob(data.jobs[0]);
+      });
   }, []);
-
+  if (loading) {
+    return <div>loading...</div>;
+  }
   return (
     <div className="left-0 w-6/12  max-[768px]:hidden">
       <div className="fixed w-4/12">

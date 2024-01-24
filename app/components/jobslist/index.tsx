@@ -3,9 +3,11 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { SelectOptions } from "@/app/components/SelectOptions";
+import { InputChangeEvent, SelectChangeEvent } from "@/app/types/type";
 
 const JobsList: React.FC = () => {
   const params = useParams();
+  const [loading, setLoading] = useState<boolean>(true);
   const [jobs, setJobs] = useState<
     Array<{ id: string; [key: string]: string }>
   >([]);
@@ -29,17 +31,17 @@ const JobsList: React.FC = () => {
   >([]);
 
   useEffect(() => {
-    fetchData("provinces", setProvinces);
-    fetchData("contractTypes", setContractType);
-    fetchData("locationTypes", setLocationType);
-    fetchData("salaries", setSalaries);
-    fetchData("jobs", setJobs);
-    fetchData("jobcategories", setJobCategories);
+    fetchData("provinces", setProvinces, setLoading);
+    fetchData("contractTypes", setContractType, setLoading);
+    fetchData("locationTypes", setLocationType, setLoading);
+    fetchData("salaries", setSalaries, setLoading);
+    fetchData("jobs", setJobs, setLoading);
+    fetchData("jobcategories", setJobCategories, setLoading);
   }, []);
 
   const handleParameterSelect = async (
     selectedFilterParameter: string,
-    event: React.ChangeEvent<HTMLSelectElement>,
+    event: SelectChangeEvent,
   ) => {
     const filterParams: { [key: string]: string } = {};
     filterParams[selectedFilterParameter] = event.target.value;
@@ -61,7 +63,7 @@ const JobsList: React.FC = () => {
     }
   };
 
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearchChange = (event: InputChangeEvent) => {
     const searchValue = event.target.value.toLowerCase();
 
     setFilteredJobs(
@@ -82,6 +84,9 @@ const JobsList: React.FC = () => {
   const handleSearch = () => {
     setJobs(filteredJobs);
   };
+  if (loading) {
+    return <div>loading...</div>;
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
@@ -174,14 +179,23 @@ const fetchData = (
   setFilteredData: React.Dispatch<
     React.SetStateAction<Array<{ id: string; [key: string]: string }>>
   >,
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
   fetch(`/api/${filterParameter}`)
     .then((res) => res.json())
-    .then((data) =>
+    .then((data) => {
+      // Set loading to false after receiving the response
+      setLoading(false);
+
       setFilteredData(
         data[filterParameter].map(
           (item: { id: string; [key: string]: string }) => item,
         ),
-      ),
-    );
+      );
+    })
+    .catch((error) => {
+      // Handle error and set loading to false
+      console.error("Error fetching data:", error);
+      setLoading(false);
+    });
 };

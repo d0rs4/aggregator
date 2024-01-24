@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ChangeEvent, FormEvent } from "@/app/types/type";
+import { InputChangeEvent, FormEvent } from "@/app/types/type";
 import { signIn } from "next-auth/react";
 import { useSearchParams, useRouter } from "next/navigation";
 
@@ -8,19 +8,19 @@ export default function SigningPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/profile";
-  console.log(callbackUrl);
+
   const [userInfoLogin, setUserInfoLogin] = useState({
     email: "",
     password: "",
   });
   const [error, setError] = useState("");
-  const handleChange = (e: ChangeEvent) => {
-    const { name, value } = e.currentTarget;
+  const handleChange = (event: InputChangeEvent) => {
+    const { name, value } = event.currentTarget;
     setUserInfoLogin({ ...userInfoLogin, [name]: value });
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
 
     const res = await signIn("credentials", {
       redirect: false,
