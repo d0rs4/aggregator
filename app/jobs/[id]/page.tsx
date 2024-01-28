@@ -2,13 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { Job } from "@/app/types/jobDetailsTypes/type";
 
 export default function Job() {
   const params = useParams();
-  const [selectedJob, setSelectedJob] = useState<{
-    id: string;
-    [key: string]: string;
-  } | null>(null);
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

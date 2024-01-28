@@ -1,6 +1,7 @@
 "use client";
 
 import { useSession } from "next-auth/react";
+import { User } from "@/app/types/usersType/type";
 
 export default function Profile() {
   const { data: session, status } = useSession();
@@ -9,7 +10,7 @@ export default function Profile() {
     return <div>loading...</div>;
   }
 
-  const user = session?.user as { id: string; [key: string]: string };
+  const user = session?.user as User | undefined;
 
   return (
     <>

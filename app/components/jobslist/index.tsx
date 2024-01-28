@@ -11,7 +11,7 @@ import {
   Province,
   Salary,
   LocationType,
-} from "../../types/type";
+} from "../../types/jobDetailsTypes/type";
 import FetchData from "@/app/components/fetchdata";
 
 const JobsList: React.FC = () => {
