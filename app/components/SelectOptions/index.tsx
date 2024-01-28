@@ -1,21 +1,22 @@
 import React from "react";
 import { SelectChangeEvent } from "@/app/types/type";
 
-interface SelectOptionsProps {
+interface SelectOptionsProps<T> {
   handleParameterSelect: (
     selectedFilterParameter: string,
     event: SelectChangeEvent,
   ) => void;
   selectedFilterParameter: string;
-  filterParameter: Array<{ id: string; [key: string]: string }>;
+  filterParameter: Array<T>;
   parameter: string;
 }
-export const SelectOptions: React.FC<SelectOptionsProps> = ({
+
+function SelectOptions<T>({
   handleParameterSelect,
   selectedFilterParameter,
   filterParameter,
   parameter,
-}) => {
+}: SelectOptionsProps<T>) {
   return (
     <>
       <select
@@ -24,7 +25,7 @@ export const SelectOptions: React.FC<SelectOptionsProps> = ({
           handleParameterSelect(selectedFilterParameter, event)
         }
       >
-        {filterParameter.map((item: { id: string; [key: string]: string }) => (
+        {filterParameter.map((item: any) => (
           <option key={item.id} value={item.id}>
             {item[parameter]}
           </option>
@@ -32,4 +33,6 @@ export const SelectOptions: React.FC<SelectOptionsProps> = ({
       </select>
     </>
   );
-};
+}
+
+export default SelectOptions;

@@ -61,8 +61,6 @@ model locationTypes {
   jobs        jobs[]
 }
 
-
-
 model jobs {
   id              String        @id @default(cuid())
   jobTitle        String

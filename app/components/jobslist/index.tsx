@@ -2,41 +2,36 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { SelectOptions } from "@/app/components/SelectOptions";
+import SelectOptions from "@/app/components/SelectOptions";
 import { InputChangeEvent, SelectChangeEvent } from "@/app/types/type";
+import {
+  Job,
+  JobCategory,
+  ContractType,
+  Province,
+  Salary,
+  LocationType,
+} from "../../types/type";
+import FetchData from "@/app/components/fetchdata";
 
 const JobsList: React.FC = () => {
   const params = useParams();
   const [loading, setLoading] = useState<boolean>(true);
-  const [jobs, setJobs] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [filteredJobs, setFilteredJobs] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [provinces, setProvinces] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [contractType, setContractType] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [locationType, setLocationType] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [jobCategories, setJobCategories] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
-  const [salaries, setSalaries] = useState<
-    Array<{ id: string; [key: string]: string }>
-  >([]);
+  const [jobs, setJobs] = useState<Array<Job>>([]);
+  const [filteredJobs, setFilteredJobs] = useState<Array<Job>>([]);
+  const [provinces, setProvinces] = useState<Array<Province>>([]);
+  const [contractType, setContractType] = useState<Array<ContractType>>([]);
+  const [locationType, setLocationType] = useState<Array<LocationType>>([]);
+  const [jobCategories, setJobCategories] = useState<Array<JobCategory>>([]);
+  const [salaries, setSalaries] = useState<Array<Salary>>([]);
 
   useEffect(() => {
-    fetchData("provinces", setProvinces, setLoading);
-    fetchData("contractTypes", setContractType, setLoading);
-    fetchData("locationTypes", setLocationType, setLoading);
-    fetchData("salaries", setSalaries, setLoading);
-    fetchData("jobs", setJobs, setLoading);
-    fetchData("jobcategories", setJobCategories, setLoading);
+    FetchData<Province>("provinces", setProvinces, setLoading);
+    FetchData<ContractType>("contractTypes", setContractType, setLoading);
+    FetchData<LocationType>("locationTypes", setLocationType, setLoading);
+    FetchData<Salary>("salaries", setSalaries, setLoading);
+    FetchData<Job>("jobs", setJobs, setLoading);
+    FetchData<JobCategory>("jobcategories", setJobCategories, setLoading);
   }, []);
 
   const handleParameterSelect = async (
@@ -67,7 +62,7 @@ const JobsList: React.FC = () => {
     const searchValue = event.target.value.toLowerCase();
 
     setFilteredJobs(
-      jobs.filter((job: { id: string; [key: string]: string }) => {
+      jobs.filter((job: Job) => {
         const jobTitle = job.jobTitle.toLowerCase();
         const companyName = job.companyName.toLowerCase();
         const description = job.description.toLowerCase();
@@ -90,25 +85,25 @@ const JobsList: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center  w-6/12  ">
-      <SelectOptions
+      <SelectOptions<Province>
         handleParameterSelect={handleParameterSelect}
         selectedFilterParameter="selectedProvince"
         filterParameter={provinces}
         parameter="province"
       />
-      <SelectOptions
+      <SelectOptions<ContractType>
         handleParameterSelect={handleParameterSelect}
         selectedFilterParameter="selectedContract"
         filterParameter={contractType}
         parameter="contract"
       />
-      <SelectOptions
+      <SelectOptions<LocationType>
         handleParameterSelect={handleParameterSelect}
         selectedFilterParameter="selectedLocation"
         filterParameter={locationType}
         parameter="location"
       />
-      <SelectOptions
+      <SelectOptions<Salary>
         handleParameterSelect={handleParameterSelect}
         selectedFilterParameter="selectedSalary"
         filterParameter={salaries}
@@ -123,7 +118,7 @@ const JobsList: React.FC = () => {
           onChange={handleSearchChange}
         />
         <div className="my-4 w-max items-center ">
-          <SelectOptions
+          <SelectOptions<JobCategory>
             handleParameterSelect={handleParameterSelect}
             selectedFilterParameter="selectedCategory"
             filterParameter={jobCategories}
@@ -140,7 +135,7 @@ const JobsList: React.FC = () => {
       </div>
 
       <div className="">
-        {jobs.map((job: { id: string; [key: string]: string }) => (
+        {jobs.map((job: Job) => (
           <div
             key={job.id}
             className={`border p-4 rounded m-4 ${
@@ -158,9 +153,9 @@ const JobsList: React.FC = () => {
               <div className="text-sm text-neutral-700 mb-2">
                 {job.companyName}
               </div>
-              <div className="text-sm text-neutral-700 mb-4">
-                {job.location}
-              </div>
+              {/*<div className="text-sm text-neutral-700 mb-4">*/}
+              {/*  {job.location}*/}
+              {/*</div>*/}
               <div className="text-sm text-neutral-500 leading-6 line-clamp-3">
                 {job.description}
               </div>
@@ -173,29 +168,3 @@ const JobsList: React.FC = () => {
 };
 
 export default JobsList;
-
-const fetchData = (
-  filterParameter: string,
-  setFilteredData: React.Dispatch<
-    React.SetStateAction<Array<{ id: string; [key: string]: string }>>
-  >,
-  setLoading: React.Dispatch<React.SetStateAction<boolean>>,
-) => {
-  fetch(`/api/${filterParameter}`)
-    .then((res) => res.json())
-    .then((data) => {
-      // Set loading to false after receiving the response
-      setLoading(false);
-
-      setFilteredData(
-        data[filterParameter].map(
-          (item: { id: string; [key: string]: string }) => item,
-        ),
-      );
-    })
-    .catch((error) => {
-      // Handle error and set loading to false
-      console.error("Error fetching data:", error);
-      setLoading(false);
-    });
-};
