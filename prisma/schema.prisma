@@ -20,7 +20,7 @@ model users {
   updateDate DateTime @updatedAt
 }
 
-model jobcategories {
+model jobCategories {
   id          String   @id @default(cuid())
   jobCategory String
   createDate  DateTime @default(now())
@@ -69,8 +69,8 @@ model jobs {
   link            String
   createDate      DateTime      @default(now())
   updateDate      DateTime      @updatedAt
-  jobcategories   jobcategories @relation(fields: [jobcategoriesId], references: [id])
-  jobcategoriesId String
+  jobCategories   jobCategories @relation(fields: [jobCategoriesId], references: [id])
+  jobCategoriesId String
   contractTypes   contractTypes @relation(fields: [contractTypesId], references: [id])
   contractTypesId String
   provinces       provinces @relation(fields: [provincesId], references: [id])

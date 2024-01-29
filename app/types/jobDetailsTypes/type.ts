@@ -46,8 +46,8 @@ export interface Job {
   link: string;
   createDate: Date;
   updateDate: Date;
-  jobcategories: JobCategory;
-  jobcategoriesId: string;
+  jobCategories: JobCategory;
+  jobCategoriesId: string;
   contractTypes: ContractType;
   contractTypesId: string;
   provinces: Province;

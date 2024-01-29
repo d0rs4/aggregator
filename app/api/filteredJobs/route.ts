@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   if (requestData.selectedProvince) {
     whereCondition = { provincesId: requestData.selectedProvince };
   } else if (requestData.selectedCategory) {
-    whereCondition = { jobcategoriesId: requestData.selectedCategory };
+    whereCondition = { jobCategoriesId: requestData.selectedCategory };
   } else if (requestData.selectedContract) {
     whereCondition = { contractTypesId: requestData.selectedContract };
   } else if (requestData.selectedLocation) {

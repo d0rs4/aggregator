@@ -31,7 +31,7 @@ const JobsList: React.FC = () => {
     FetchData<LocationType>("locationTypes", setLocationType, setLoading);
     FetchData<Salary>("salaries", setSalaries, setLoading);
     FetchData<Job>("jobs", setJobs, setLoading);
-    FetchData<JobCategory>("jobcategories", setJobCategories, setLoading);
+    FetchData<JobCategory>("jobCategories", setJobCategories, setLoading);
   }, []);
 
   const handleParameterSelect = async (
@@ -41,7 +41,7 @@ const JobsList: React.FC = () => {
     const filterParams: { [key: string]: string } = {};
     filterParams[selectedFilterParameter] = event.target.value;
 
-    const res = await fetch("/api/filteredjobs", {
+    const res = await fetch("/api/filteredJobs", {
       method: "POST",
       body: JSON.stringify(filterParams),
       headers: {
