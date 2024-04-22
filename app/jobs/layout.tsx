@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AuthProvider from "../context/AuthProvider";
 import React from "react";
 import JobsList from "@/app/components/jobslist";
+import PushNotifications from "@pusher/push-notifications-server";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -13,6 +14,46 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const PushNotifications = require("@pusher/push-notifications-server");
+
+  let pushNotifications = new PushNotifications({
+    instanceId: "8cba5ec0-94db-41d0-b3f4-529581e97d81",
+    secretKey:
+      "F06D69327C38DE50A4F2B65C58A064D017595438BFA4547755C39A9D69D751F0",
+  });
+
+  console.log(pushNotifications);
+
+  pushNotifications
+    .publishToInterests(["hello"], {
+      apns: {
+        aps: {
+          alert: {
+            title: "Hello dooori",
+            body: "Hello, world!",
+          },
+        },
+      },
+      fcm: {
+        notification: {
+          title: "Hello dori",
+          body: "Hello, world!",
+        },
+      },
+      web: {
+        notification: {
+          title: "Hello dori",
+          body: "Hello, world!",
+        },
+      },
+    })
+    .then((publishResponse: any) => {
+      console.log("Just published:", publishResponse.publishId, "dorsa");
+    })
+    .catch((error: any) => {
+      console.error("Error:", error, "dorsa");
+    });
+
   return (
     <div suppressHydrationWarning={true}>
       <div className="flex h-full w-8/12 m-auto ">
